@@ -1,0 +1,14 @@
+---
+- name: Deploy WAR to Tomcat
+  hosts: web
+  become: yes
+
+  tasks:
+
+    - name: Copy WAR file
+      copy:
+        src: ../target/MavenAnsibleWebApp.war
+        dest: /opt/tomcat/webapps/MavenAnsibleWebApp.war
+
+    - name: Restart Tomcat
+      shell: /opt/tomcat/bin/shutdown.sh && /opt/tomcat/bin/startup.sh
